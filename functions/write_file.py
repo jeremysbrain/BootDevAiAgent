@@ -1,4 +1,23 @@
 import os
+from google.genai import types
+
+schema_write_file = types.FunctionDeclaration(
+    name="write_file",
+    description="Writes a string of text to the specified file.  If the file exists it will overwrite any contents in the file.  This function is constrained to the working directory",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path relative to the working directory to open and write text to.",
+            ),
+            "content": types.Schema(
+                type=types.Type.STRING,
+                description="The text to write to the file specified in file_path",
+            ),
+        },
+    ),
+)
 
 def write_file(working_directory, file_path, content):
     try:

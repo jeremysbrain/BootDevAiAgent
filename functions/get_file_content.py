@@ -1,4 +1,19 @@
 import os
+from google.genai import types
+
+schema_get_file_contents = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Reads and prints the contents of a file.  If a file has more than 10000 characters the output is truncated",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file to read, relative to the working directory",
+            ),
+        },
+    ),
+)
 
 def get_file_content(working_directory, file_path):
     try:
