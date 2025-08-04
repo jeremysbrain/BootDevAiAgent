@@ -11,6 +11,15 @@ from functions.write_file import schema_write_file
 from functions.run_python import schema_run_python_file
 from functions.call_function import call_function
 
+available_functions = types.Tool(
+    function_declarations=[
+        schema_get_files_info,
+        schema_get_file_contents,
+        schema_write_file,
+        schema_run_python_file,
+    ]
+)
+
 def generate_content(client, messages, verbose):
     response = client.models.generate_content(
         model="gemini-2.0-flash-001",
@@ -106,14 +115,7 @@ while True:
     except Exception as e:
         print(f"Error in generate_content: {e}")
 
-available_functions = types.Tool(
-    function_declarations=[
-        schema_get_files_info,
-        schema_get_file_contents,
-        schema_write_file,
-        schema_run_python_file,
-    ]
-)
+
 response = client.models.generate_content(
     model='gemini-2.0-flash-001',
     contents=messages,
